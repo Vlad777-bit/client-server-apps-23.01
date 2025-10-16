@@ -1,0 +1,16 @@
+services:
+  pg_csa:
+    build:
+      context: ./postgres
+    container_name: csa_postgres
+    environment:
+      - "POSTGRES_DB=${PG_DATABASE_NAME}"
+      - "POSTGRES_USER=${PG_USER}"
+      - "POSTGRES_PASSWORD=${PG_PASSWORD}"
+    ports:
+      - "${PG_PORT}:5432"
+    volumes:
+      - csa_volume:/var/lib/postgresql/data
+
+volumes:
+  csa_volume:
